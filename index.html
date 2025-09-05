@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quick Bite</title>
+
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+</head>
+<body>
+    
+    <header>
+    <div class="brand">
+      <div class="logo">QB</div>
+      <div>
+        <h1>Quick Bite</h1>
+        <p class="muted">Fast local food delivery</p>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="search" role="search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden><path d="M21 21l-4.35-4.35" stroke="#9aa0a6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="11" cy="11" r="6" stroke="#9aa0a6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <input id="searchInput" placeholder="Search dishes, restaurants or tags..." />
+        <button class="ghost" id="clearSearchBtn" title="Clear search">Clear</button>
+      </div>
+
+      <div class="select">
+        <label class="muted" style="font-size:12px;margin-bottom:4px;">Category</label>
+        <select id="categoryFilter">
+          <option value="">All</option>
+          <option>Pizza</option>
+          <option>Burgers</option>
+          <option>Asian</option>
+          <option>Dessert</option>
+          <option>Drinks</option>
+        </select>
+      </div>
+
+      <button class="btn" id="openAddBtn">+ Add Item</button>
+    </div>
+  </header>
+
+<!-- LAYOUT -->
+<main class="layout">
+  <!-- LEFT: Admin / CRUD panel -->
+  <aside class="panel">
+    <h2>Create Item</h2>
+    <p class="muted">Add a new dish to the Quick Bite menu. Changes persist in your browser.</p>
+
+    <label>Dish name</label>
+    <input id="nameInput" type="text" placeholder="e.g. Classic Pepperoni Pizza" />
+
+    <label>Category</label>
+    <select id="categoryInput">
+      <option>Pizza</option>
+      <option>Burgers</option>
+      <option>Asian</option>
+      <option>Dessert</option>
+      <option>Drinks</option>
+    </select>
+
+    <label>Price (₱)</label>
+    <input id="priceInput" type="number" min="0" step="0.50" placeholder="e.g. 199.00" />
+
+    <label>Description</label>
+    <textarea id="descInput" placeholder="Short description"></textarea>
+
+    <label>Image URL (optional)</label>
+    <input id="imgInput" type="text" placeholder="Paste an image URL or leave blank for placeholder" />
+
+    <div class="form-actions">
+      <button class="ghost" id="resetFormBtn">Reset</button>
+      <button class="btn" id="addItemBtn">Add item</button>
+    </div>
+
+    <hr style="margin:16px 0; border:none; border-top:1px solid #eef2f7;" />
+
+    <h3 style="margin:0 0 8px 0;">Existing items</h3>
+    <div id="itemsList" style="display:flex;flex-direction:column;gap:8px;max-height:280px;overflow:auto;padding-right:6px;">
+      <!-- small list of items with edit/delete -->
+    </div>
+  </aside>
+
+  <!-- RIGHT: Menu grid -->
+  <section>
+    <div style="display:flex;justify-content:space-between;align-items:end;margin-bottom:10px;">
+      <div>
+        <h2 style="margin:0">Menu</h2>
+        <p class="muted" style="margin:6px 0 0 0">Browse Quick Bite's available dishes</p>
+      </div>
+      <div class="muted" id="stats">0 items</div>
+    </div>
+
+    <div class="menu" id="menuList">
+      <!-- cards injected here -->
+    </div>
+
+    <div id="emptyState" class="center muted" style="padding:30px; display:none;">
+      No items to show. Add an item from the left panel or click "+ Add Item".
+    </div>
+  </section>
+</main>
+
+
+  <!-- Edit Modal (hidden by default) -->
+  <div id="modalRoot" style="display:none;"></div>
+
+  <!-- TEMPLATEs (for cloning) -->
+  <template id="cardTemplate">
+    <article class="card">
+      <div class="top">
+        <div class="thumb" data-thumb></div>
+        <div class="meta">
+          <h3 data-name></h3>
+          <p data-desc class="muted"></p>
+        </div>
+      </div>
+      <div class="tags" data-tags></div>
+      <div class="bottom">
+        <div>
+          <div class="price" data-price></div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="ghost" data-edit>Edit</button>
+          <button class="ghost" data-delete>Delete</button>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <!-- Link to external JS -->
+  <script src="script.js"></script>
+
+
+
+</body>
+</html>
